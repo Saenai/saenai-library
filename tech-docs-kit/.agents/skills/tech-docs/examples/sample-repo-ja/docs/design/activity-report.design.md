@@ -1,7 +1,7 @@
 # Activity Report ワークフロー — 設計書 (As-Is)
 
 ソース: [activity-report.yml](../../../sample-repo/.github/workflows/activity-report.yml), [build-report.sh](../../../sample-repo/scripts/build-report.sh)
-根拠: コミット 4f2c9ab 時点のソース。`build-report.sh` はテスト用 CSV でローカル実行した。ワークフローは GitHub 上で実行していない。
+根拠: 上記のサンプルファイル。`build-report.sh` はテスト用 CSV でローカル実行した。ワークフローは GitHub 上で実行していない。
 
 ## 概要
 
@@ -31,7 +31,7 @@
 | `build` が成功 | `validate` がアーティファクトをダウンロードし、`report.txt` が空なら実行を失敗させる | ワークフローの `Require nonempty report` |
 | `build` のいずれかのステップが失敗 | `build` の残りのステップと `validate` ジョブ全体がスキップされる | ワークフローの `needs: build`（`if` なし） |
 
-実行の外には何も変更を残さない。`report.txt` の書き込み先は `runner.temp` で、ホストランナーとともに破棄されるため、再実行しても安全である。
+ホストランナーの破棄時に `runner.temp` のファイルは消える。アップロード済みのアーティファクトは `validate` が失敗しても保存期間中は残る。手動で再度起動すると別の実行になる。
 
 ## 未解決事項
 

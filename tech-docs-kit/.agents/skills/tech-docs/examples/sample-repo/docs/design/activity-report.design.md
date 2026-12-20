@@ -1,7 +1,7 @@
 # Activity Report Workflow — Design (As-Is)
 
 Source: [activity-report.yml](../../.github/workflows/activity-report.yml), [build-report.sh](../../scripts/build-report.sh)
-Basis: source at commit 4f2c9ab. `build-report.sh` was run locally against test CSV files; the workflow was not run on GitHub.
+Basis: the linked sample files. `build-report.sh` was run locally against test CSV files; the workflow was not run on GitHub.
 
 ## Summary
 
@@ -31,7 +31,7 @@ A manually triggered GitHub Actions workflow builds a list of active record IDs 
 | `build` succeeds | `validate` downloads the artifact and fails the run if `report.txt` is empty | workflow `Require nonempty report` |
 | any step of `build` fails | the remaining steps of `build` and the whole `validate` job are skipped | workflow `needs: build`, no `if` |
 
-Nothing outside the run changes. `report.txt` is written under `runner.temp`, which is discarded with the hosted runner, so a re-run is safe.
+The hosted runner discards the local copy in `runner.temp`. An uploaded artifact remains available for the configured retention period, even if `validate` fails. A new dispatch creates a separate run.
 
 ## Open Questions
 

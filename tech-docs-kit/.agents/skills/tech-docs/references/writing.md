@@ -20,7 +20,7 @@ Do not restate code line by line. Link to it.
 
 ## Basis and uncertainty
 
-State the basis once, near the top: what was read, and what, if anything, was run. For example: `Basis: source at commit 4f2c9ab; scripts not executed.` Name the commit, so a later reader can tell whether the source has moved since.
+State the basis once, near the top: what was read, and what, if anything, was run. For example: `Basis: source at commit 4f2c9ab; scripts not executed.` Use a verified revision when available. Identify local modifications or an unversioned source by file and supplied version. Do not copy example hashes, execution claims or approvals.
 
 Everything not otherwise marked then rests on that basis. Do not repeat it per statement, and do not write disclaimers about what the document does not claim. Mark only the specific statements that rest on something weaker (documentation of an action you could not read, an inference), and collect real unknowns in one place.
 
@@ -58,7 +58,7 @@ Everything not otherwise marked then rests on that basis. Do not repeat it per s
 - Narration of your own process ("I inspected…", "this document does not assume…").
 - Generic risks and advice not tied to this system.
 - Recommendations in an As-Is document, unless the user asked for them.
-- Document status, approvals, revision history: Git and pull requests hold those.
+- Document status, approvals and revision history already held in Git, unless explicitly required by the project.
 - Secret values. Refer to a secret by its name and role.
 - Placeholders and TODOs. Write `None.` for a required section that is genuinely empty.
 - Sections the type marks as optional, when they would be empty.

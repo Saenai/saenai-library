@@ -2,7 +2,7 @@
 
 Source: [build-report.sh](../../scripts/build-report.sh), [activity-report.yml](../../.github/workflows/activity-report.yml)
 Requirements: [report-validation.md](../../requirements/report-validation.md)
-Basis: source at commit 4f2c9ab and the requirements. The change is not implemented yet.
+Basis: the linked sample files and requirements. The change is not implemented yet.
 
 ## Summary
 

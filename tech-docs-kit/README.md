@@ -35,6 +35,20 @@ Use $tech-docs. Review docs/design/build.design.md and list what to fix.
 
 In Claude Code, use `/tech-docs` instead of `$tech-docs`.
 
+## Japanese detailed designs
+
+Start with one operation and its source material. Name the boundary, the intended reader and any project template. For example:
+
+```text
+受注取消の要件と現行の出荷処理を基に、日本語の詳細設計書（To-Be）を
+docs/design/cancel-order.design.md に作成してください。
+対象は共通認証後から応答までです。実装と単体テストに使います。
+```
+
+Compare the [sample requirements](.agents/skills/tech-docs/examples/sample-repo-ja/requirements/cancel-order.md) with the [finished design](.agents/skills/tech-docs/examples/sample-repo-ja/docs/design/cancel-order.design.md). The concurrent cancellation case shows how a single rule can support implementation and testing. The unresolved audit policy stays separate from the confirmed history requirement.
+
+The [detailed design guide](.agents/skills/tech-docs/references/detailed-design.md) applies only to implementation-level designs. It selects details for screens, reports, APIs, persisted data and batches. Project templates take precedence over the built-in headings.
+
 ## Check documents
 
 ```bash
@@ -60,7 +74,7 @@ The document language is the one you name; otherwise the language of the documen
 | `references/shell-workflow.md` | What to look for in Shell scripts and CI workflow YAML |
 | `references/diagrams.md` | When to draw, and which Mermaid diagram |
 | `examples/sample-repo/` | A small repository with a finished document of each main type |
-| `examples/sample-repo-ja/` | The As-Is design of the same repository in Japanese |
+| `examples/sample-repo-ja/` | Japanese As-Is workflow and To-Be order cancellation designs with source material |
 | `scripts/check_doc.py` | Structural checker (Python 3.8+, standard library only) |
 
 To adapt it to your team, edit the examples first. Agents copy the examples more faithfully than they follow rules. If most of your documents are in a language other than English, add a finished example in that language.

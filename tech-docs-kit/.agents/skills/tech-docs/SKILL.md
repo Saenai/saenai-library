@@ -1,11 +1,11 @@
 ---
 name: tech-docs
-description: Write or review technical Markdown documents in any language (designs As-Is or To-Be, runbooks, ADRs, references, READMEs) grounded in the repository's source. Use when asked to document, design, specify or explain code, Shell scripts, CI workflows or a planned change, or to review such a document.
+description: Write or review technical Markdown documents in any language (詳細設計書, implementation specifications, designs As-Is or To-Be, runbooks, ADRs, references, READMEs) grounded in the repository's source. Use when asked to document, design, specify or explain code, Shell scripts, CI workflows or a planned change, or to review such a document.
 ---
 
 # Technical documents
 
-The deliverable is a `.md` file in the repository, not a chat reply.
+Write or update a Markdown file for authoring requests. For review only, report findings without editing files.
 
 ## 1. Pick the type
 
@@ -27,7 +27,8 @@ If a request mixes needs, write the main document and link to the others rather 
 - [sections.json](references/sections.json) for the section names in the document's language.
 - Shell scripts or CI workflow YAML: [shell-workflow.md](references/shell-workflow.md).
 - Before drawing: [diagrams.md](references/diagrams.md).
-- The finished example of the type in [examples/sample-repo/](examples/sample-repo/), if there is one. Match its density and tone. [examples/sample-repo-ja/](examples/sample-repo-ja/) has the As-Is design in Japanese; for other types and languages, keep the English example's density and structure.
+- For 詳細設計書, 详细设计书, a detailed design or a specification for implementation and testing, use the design type and read [detailed-design.md](references/detailed-design.md). Use the [Japanese To-Be example](examples/sample-repo-ja/docs/design/cancel-order.design.md) for this task. Its domain rules apply only to the example.
+- Otherwise, the finished example of the type in [examples/sample-repo/](examples/sample-repo/), if there is one. Match its density and tone. [examples/sample-repo-ja/](examples/sample-repo-ja/) has the As-Is design in Japanese; for other types and languages, keep the English example's density and structure.
 
 ## 3. Inspect
 
@@ -37,7 +38,7 @@ Do not run business scripts, trigger CI, deploy, or change source unless the use
 
 ## 4. Write
 
-Follow the type's skeleton. Write for a reader who has the repository but not this conversation.
+Use the project's required template if supplied. Otherwise follow the type's skeleton. Write for a reader who has the repository but not this conversation.
 
 Write in the language the user names. Without one, use the language of the documents already next to the output path; without those, the language of the request. Section headings, header labels and `None.` take that language's names from sections.json. For a language sections.json does not list, translate the English names.
 
@@ -45,7 +46,7 @@ When a fact the reader needs cannot be established (a business rule, an external
 
 ## 5. Check
 
-- If Python is available, run `python <skill-dir>/scripts/check_doc.py <file>` and fix what it reports.
+- If Python is available, run `python <skill-dir>/scripts/check_doc.py <file>` and resolve findings against the applicable template. Keep mandatory project headings and history even when the bundled checker expects its defaults.
 - Reread as the reader. Could they do what they came for without asking you? Is there anything they would skip? Cut it.
 
 ## 6. Hand off
@@ -54,7 +55,7 @@ Reply with the file path, what you read and ran, and any open questions.
 
 ## Reviewing a document
 
-Check it against writing.md, its type file, and the source it describes. Report findings as `location — problem — fix`, most important first. Do not rewrite it unless asked.
+Check it against writing.md, its type file, and the source it describes. For a detailed design, walk a normal case and a conflicting or failing case as described in [detailed-design.md](references/detailed-design.md). Report findings as `location — problem — fix`, most important first. Do not rewrite it unless asked.
 
 ## Updating a document
 
