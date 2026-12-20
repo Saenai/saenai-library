@@ -2,6 +2,8 @@
 
 Use with [design.md](types/design.md) for implementation, maintenance or test design. This file takes precedence for detailed designs. Keep the design headings in [sections.json](sections.json). Put the relevant topics below under `###` headings. Follow an explicit project template where required.
 
+For current behavior, follow [As-Is reconstruction](as-is.md) first. Use the field, condition and verification guidance here for confirmed behavior only. Skip proposal and change instructions. For a multi-stage design, read [diagrams.md](diagrams.md) and place an overview before the detailed rules.
+
 ## Find the right unit
 
 Start at one observable event, such as 「確定ボタン押下」, an API request, or a scheduled import. Follow it to the last result a caller, operator, or later process can observe. Group events that share a decision or transaction. Split independent changes and link them. Use the project's existing feature, screen, item, message and requirement IDs. Give each rule referenced elsewhere a short local ID. Keep IDs stable through edits.

@@ -37,6 +37,27 @@ In Claude Code, use `/tech-docs` instead of `$tech-docs`.
 
 ## Japanese detailed designs
 
+### Existing systems / 現行詳細設計書
+
+Start from an entry point, job, screen event or operator action. A current requirements document is optional. For example:
+
+```text
+現行コードから、夜間取込の詳細設計書（As-Is）を日本語で作成してください。
+対象はジョブ起動から結果通知まで。保守担当者が障害後に再実行の影響を
+判断できるようにしてください。改修案は不要です。
+```
+
+The [reconstruction guide](.agents/skills/tech-docs/references/as-is.md) follows inputs through branch conditions, durable changes, failures and subsequent runs. The [Japanese workflow example](.agents/skills/tech-docs/examples/sample-repo-ja/docs/design/activity-report.design.md) uses a flowchart for the job outcome and a sequence diagram to show why a failed run can leave a published artifact. The verification table includes an empty ID that still passes the size check.
+
+The [source reconciliation pass](.agents/skills/tech-docs/references/reconcile.md) checks the draft against the actual entry point, tests and persistence paths. To audit an existing document separately:
+
+```text
+現行設計書と対象版の実装を突合してください。図の分岐、初回と再実行の差、
+障害後に残るデータを含め、相違箇所・根拠・訂正案を報告してください。
+```
+
+### Planned changes / 変更詳細設計書
+
 Start with one operation and its source material. Name the boundary, the intended reader and any project template. For example:
 
 ```text
